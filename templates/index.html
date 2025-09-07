@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Portfolio Generator - Buat Portofolio Coding Otomatis</title>
+  <meta name="description" content="Buat portofolio developer modern dengan mudah menggunakan AI. Pilih template, masukkan data diri, preview, edit, lalu download sebagai proyek siap pakai.">
+  <meta name="keywords" content="AI Portfolio Generator, Portofolio Developer, Website Portofolio, Coding Portfolio, AI Web Generator">
+  <meta name="author" content="AI Portfolio Generator">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ai.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/theme/dracula.min.css">
+
+</head>
+<body>
+  <header>
+    <h1>Resumix</h1>
+  </header>
+
+  <main>
+    
+    <section id="hero">
+      <h2>Buat Portofolio Developer dengan AI</h2>
+      <p>Pilih template, isi data, preview hasilnya, lalu download dalam hitungan detik.</p>
+    </section>
+
+
+    <section id="features">
+      <h2>Fitur Utama</h2>
+      <ul>
+        <li>Pilih template modern (Dark, Minimalis, Modern, Animasi)</li>
+        <li>Masukkan data diri (nama, bio, skill, project, sosial media)</li>
+        <li>Preview langsung hasil portofolio</li>
+        <li>Edit kode portofolio lewat code editor</li>
+        <li>Download ZIP atau deploy ke Netlify/Vercel/GitHub Pages</li>
+      </ul>
+    </section>
+
+    
+    <section id="form">
+      <h3>Masukkan Data Portofolio</h3>
+      <form id="form-input">
+        <label for="name">Nama:</label>
+        <input type="text" id="name" name="name" placeholder="Masukkan nama Anda" required />
+
+        <label for="bio">Bio:</label>
+        <textarea id="bio" name="bio" placeholder="Ceritakan tentang diri Anda"></textarea>
+
+        <label for="skills">Skill:</label>
+        <input type="text" id="skills" name="skills" placeholder="Misalnya: HTML, CSS, JavaScript" />
+
+        <label for="projects">Project:</label>
+        <textarea id="projects" name="projects" placeholder="List project Anda"></textarea>
+
+        <label for="github">GitHub:</label>
+        <input type="url" id="github" name="github" placeholder="https://github.com/username" />
+
+        <label for="linkedin">LinkedIn:</label>
+        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/username" />
+
+        <label for="template">Pilih Template:</label>
+        <select id="template" name="template">
+          <option value="dark">Dark Mode</option>
+          <option value="minimal">Minimalis</option>
+          <option value="modern">Modern</option>
+          <option value="animated">Animasi</option>
+        </select>
+
+        <button type="submit">Generate Portofolio</button>
+      </form>
+    </section>
+
+
+    <section id="preview">
+      <h3>Preview Portofolio</h3>
+      <div class="preview-box">
+        <iframe id="preview-frame" srcdoc="<p>Hasil portofolio akan muncul di sini setelah generate.</p>"></iframe>
+      </div>
+    </section>
+
+
+    <section id="editor">
+      <h4>Code Editor</h4>
+      <div class="editor-box">
+        
+        <textarea name="codeeditor" id="code-editor" readonly></textarea>
+
+    </div>
+    </section>
+
+ 
+    <section id="download">
+      <h2>Download & Deploy</h2>
+      <button id="zipBtn">Download ZIP</button>
+    </section>
+  </main>
+
+
+   <footer class="end-hall">
+  <section class="link">
+    <h3>Quick Links</h3>
+    <ul>
+      <li><a href="{{ url_for('privacy') }}">Privacy Policy</a></li>
+      <li><a href="{{ url_for('terms')}}">Terms of Service</a></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact">
+    <h3>Contact Us</h3>
+    <p>Email: genetikacerdas@gmail.com</p>
+    <p>Address: Surabaya , Indonesia</p>
+  </section>
+
+  <section class="social">
+    <h3>Follow Us</h3>
+    <ul>
+      <li><a href="#">Tiktok</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Github</a></li>
+    </ul>
+  </section>
+
+  <section class="copyright">
+    <p>&copy; 2025 Resumix AI. All rights reserved.</p>
+  </section>
+</footer>
+
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.15/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+
+</body>
+</html>
